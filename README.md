@@ -51,8 +51,20 @@
 | `sw.js` | オフラインで開けるようにするしくみ（サービスワーカー） |
 | `icons/` | アプリのアイコン |
 | `tools/` | 同期と動作確認のスクリプト |
+| `web/build.sh`・`wrangler.jsonc` | Cloudflare に置くときの組み立てと設定 |
 
 `index.html` の中の配列 `N` がお知らせ、配列 `B` が基本項目です。内容を直すときはこの2つを編集します。
+
+## 公開のしかた（Cloudflare）
+
+GitHub Pages と同じ中身を、Cloudflare Workers にも置けます。
+
+1. Cloudflare の「Workers & Pages」→「アプリケーションを作成」→「Gitリポジトリから」（Import a repository）
+2. このリポジトリを選ぶ
+3. ビルドコマンドに `sh web/build.sh`、デプロイコマンドは `npx wrangler deploy` のまま
+4. 「デプロイ」を押すと `https://caremane-binran.<アカウント名>.workers.dev/` で開けるようになります
+
+設定は `wrangler.jsonc`、置くファイルを集めるのは `web/build.sh` です。push するたびに Cloudflare が作り直すので、毎週の同期で `index.html` が変わると Cloudflare 版も自動で新しくなります。
 
 ## 公開のしかた（GitHub Pages）
 

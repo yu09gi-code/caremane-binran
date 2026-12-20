@@ -1,0 +1,8 @@
+// Cloudflare に置くための設定。ビルドコマンド `sh web/build.sh` で dist/ を作り、それをそのまま置く
+{
+  "name": "caremane-binran",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
