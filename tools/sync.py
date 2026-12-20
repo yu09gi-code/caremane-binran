@@ -37,18 +37,27 @@ def num(v):
 
 
 def load_db(path):
-    docs = {}
+    """db_list の出力（1行に1文書）を読む。行の形が変わっても読めるように、
+    行全体の JSON、または行の途中から始まる JSON のどちらでも受け付ける。"""
+    docs, lines = {}, 0
     with open(path, encoding="utf-8") as f:
         for line in f:
-            i = line.find('{"id"')
-            if i < 0:
+            line = line.strip()
+            if not line:
                 continue
-            try:
-                o = json.loads(line[i:])
-            except ValueError:
-                continue
+            lines += 1
+            o = None
+            for start in [0] + [m.start() for m in re.finditer(r"\{", line)][:5]:
+                try:
+                    o = json.loads(line[start:])
+                    break
+                except ValueError:
+                    continue
             if isinstance(o, dict) and isinstance(o.get("id"), str) and isinstance(o.get("data"), dict):
                 docs[o["id"]] = o["data"]
+    if lines and not docs:
+        print("DB_PARSE_FAILED: データベースの書き出しファイルを読めませんでした（%d行）" % lines)
+        sys.exit(3)
     return docs
 
 
